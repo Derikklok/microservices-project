@@ -1,0 +1,26 @@
+{
+  "name": "microservices-project",
+  "version": "1.0.0",
+  "description": "Microservices architecture project",
+  "main": "index.js",
+  "scripts": {
+    "start": "concurrently \"npm run api-gateway\" \"npm run product-service\" \"npm run order-service\" \"npm run inventory-service\" \"npm run notification-service\"",
+    "dev": "concurrently \"npm run api-gateway:dev\" \"npm run product-service:dev\" \"npm run order-service:dev\" \"npm run inventory-service:dev\" \"npm run notification-service:dev\"",
+    "api-gateway": "npm start --prefix api-gateway",
+    "api-gateway:dev": "npm run dev --prefix api-gateway",
+    "product-service": "npm start --prefix product-service",
+    "product-service:dev": "npm run dev --prefix product-service",
+    "order-service": "npm start --prefix order-service",
+    "order-service:dev": "npm run dev --prefix order-service",
+    "inventory-service": "npm start --prefix inventory-service",
+    "inventory-service:dev": "npm run dev --prefix inventory-service",
+    "notification-service": "npm start --prefix notification-service",
+    "notification-service:dev": "npm run dev --prefix notification-service"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
